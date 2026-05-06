@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Reports | Week 1-10</title>
+    <style>
+        body { background: #0f172a; color: #f8fafc; font-family: 'Segoe UI', sans-serif; padding: 50px 10%; margin: 0; }
+        
+        /* Back to Portfolio Button */
+        .back-btn { 
+            color: #10b981; 
+            text-decoration: none; 
+            display: inline-block; 
+            margin-bottom: 30px; 
+            font-weight: bold; 
+            font-size: 1.1rem;
+        }
+        .back-btn:hover { text-decoration: underline; }
+
+        .report-item {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #10b981;
+            margin-bottom: 15px;
+        }
+
+        .week-info h3 { margin: 0; }
+        .week-info p { margin: 5px 0 0; font-size: 0.85rem; color: #94a3b8; }
+        
+        .view-btn {
+            background: transparent;
+            border: 1px solid #10b981;
+            color: #10b981;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .view-btn:hover { background: #10b981; color: #0f172a; }
+
+        /* Modal Logic */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content { max-width: 90%; max-height: 85%; border-radius: 8px; }
+        .close-modal { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 40px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigates back to index.html -->
+    <a href="index.html" class="back-btn">&larr; Back to Portfolio</a>
+
+    <h1>Internship Logs</h1>
+    <p style="color: #94a3b8; margin-bottom: 40px;">Weekly Progress Reports (Week 1 - 10)</p>
+
+    <div id="reportContainer"></div>
+
+    <div id="imageModal" class="modal">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <img class="modal-content" id="reportImage">
+    </div>
+
+    <script>
+        const reports = [
+            { week: 1, task: "Landing page and UI/UX design." },
+            { week: 2, task: "Database connection and enrollment tables." },
+            { week: 3, task: "Admin Dashboard and Success Page styling." },
+            { week: 4, task: "Brainstorming and team coordination." },
+            { week: 5, task: "Module development; 84 hours cumulative." },
+            { week: 6, task: "Website strategy and UI frameworks." },
+            { week: 7, task: "System testing; 128 hours cumulative." },
+            { week: 8, task: "Verification and module refinement." },
+            { week: 9, task: "Final system features; 172 hours cumulative." },
+            { week: 10, task: "Final report submission; 194 hours cumulative." }
+        ];
+
+        const container = document.getElementById('reportContainer');
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('reportImage');
+        const closeBtn = document.getElementById('closeModal');
+
+        reports.forEach(r => {
+            const item = document.createElement('div');
+            item.className = 'report-item';
+            item.innerHTML = `
+                <div class="week-info">
+                    <h3>Week ${r.week}</h3>
+                    <p>${r.task}</p>
+                </div>
+                <button class="view-btn" onclick="openReport(${r.week})">View Report</button>
+            `;
+            container.appendChild(item);
+        });
+
+        function openReport(week) {
+            modalImg.src = `week${week}.jpg`; // Fetches week1.jpg, week2.jpg, etc.
+            modal.style.display = "flex";
+        }
+
+        closeBtn.onclick = () => modal.style.display = "none";
+        window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; }
+    </script>
+</body>
+</html>
